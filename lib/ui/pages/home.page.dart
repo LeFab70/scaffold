@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:material_app/ui/widgets/bottom.navigation.widget.dart';
 import 'package:material_app/ui/widgets/drawer.widget.dart';
+import 'package:material_app/ui/widgets/floating.buttons.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -32,10 +33,23 @@ class HomePage extends StatelessWidget {
       ),
       body: Container(
         alignment: Alignment.center,
-        child: const Text("Hello scaffold", style: TextStyle(fontSize: 25)),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text("Hello scaffold", style: TextStyle(fontSize: 25)),
+           Column(
+             crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                ElevatedButton(onPressed: (){print("elevatedButton");}, child: Text("Elevated button")),
+                TextButton(onPressed: (){print("text Button");}, child: Text("text button"))
+              ],
+            )
+          ],
+        )
       ),
       bottomNavigationBar: BottomNavigation(),
       drawer: Drawers(),
+      floatingActionButton: FloatingButtons(),
     );
   }
 }
